@@ -1,0 +1,27 @@
+# Gradle and build output
+.gradle/
+build/
+*/build/
+.kotlin/
+
+# Local machine settings
+local.properties
+
+# The signing key. The .jks file is the secret; keep a copy somewhere safe.
+keys/
+*.jks
+*.keystore
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+captures/
+
+# Built app files
+*.apk
+*.aab
+
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini

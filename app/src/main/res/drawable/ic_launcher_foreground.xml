@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A small sailboat with a red pennant, in Shiori's paper-and-ink colors, on a 108dp adaptive canvas. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- mast -->
+    <path android:fillColor="#F1F0EC" android:pathData="M53,27h2v42h-2z" />
+    <!-- mainsail -->
+    <path android:fillColor="#F1F0EC" android:pathData="M51.5,32L51.5,66L32,66Z" />
+    <!-- jib -->
+    <path android:fillColor="#D9D6CD" android:pathData="M56.5,38L56.5,66L73,66Z" />
+    <!-- hull -->
+    <path android:fillColor="#F1F0EC" android:pathData="M30,70h48l-6,9h-36z" />
+    <!-- pennant -->
+    <path android:fillColor="#A3262F" android:pathData="M55,27l9,3l-9,3z" />
+</vector>
