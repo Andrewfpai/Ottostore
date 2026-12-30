@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "773407433203",
+    "project_id": "ottostore-f3f02",
+    "storage_bucket": "ottostore-f3f02.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:773407433203:android:b5dd77642300ab2b18b286",
+        "android_client_info": {
+          "package_name": "app.ottostore"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCLChAL126xHWOjuF6ThQnSnD7pqA49Lc0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -6,13 +6,15 @@ import android.net.NetworkCapabilities
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
+import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import java.util.concurrent.TimeUnit
 
-/** Every 12 hours: check for new versions, install the ones that can go in quietly, tell the user about the rest. */
+/** Every 12 hours, and right away when a push says a new version is out: check for new versions, install the ones that can go in quietly, tell the user about the rest. */
 class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
         Store.init(applicationContext)
@@ -38,6 +40,14 @@ class UpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker
                 if (replace) ExistingPeriodicWorkPolicy.UPDATE else ExistingPeriodicWorkPolicy.KEEP,
                 request,
             )
+        }
+
+        /** One check as soon as there is a network, e.g. after a push. Runs alongside the 12-hour schedule. */
+        fun checkNow(context: Context) {
+            val request = OneTimeWorkRequestBuilder<UpdateWorker>()
+                .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
+                .build()
+            WorkManager.getInstance(context).enqueueUniqueWork("update-check-now", ExistingWorkPolicy.REPLACE, request)
         }
 
         fun isUnmetered(context: Context): Boolean {

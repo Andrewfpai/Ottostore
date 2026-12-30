@@ -397,14 +397,20 @@ object Store {
         val updates = _rows.value.filter { it.hasUpdate }
         if (updates.isEmpty()) return@withContext
         val auto = settings.autoUpdate && (!settings.wifiOnly || unmetered) && canInstallPackages()
-        var waiting = 0
+        val waiting = mutableListOf<String>()
+        val done = mutableListOf<String>()
+        // Ottostore updates itself last: installing it ends this process.
         for (row in updates.sortedBy { it.isSelf }) {
+            val label = "${row.app.name} ${row.release?.versionName.orEmpty()}".trim()
             if (auto && canUpdateSilently(row)) {
-                if (install(row.app.packageName) != InstallOutcome.Installed) waiting++
+                // Say what was already updated before this process is replaced.
+                if (row.isSelf) { Notifications.updated(ctx, done.toList()); done.clear() }
+                if (install(row.app.packageName) == InstallOutcome.Installed) done += label else waiting += label
             } else {
-                waiting++
+                waiting += label
             }
         }
-        if (waiting > 0) Notifications.updatesReady(ctx, waiting)
+        Notifications.updated(ctx, done)
+        Notifications.updatesReady(ctx, waiting)
     }
 }

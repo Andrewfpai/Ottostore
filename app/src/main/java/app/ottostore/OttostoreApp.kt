@@ -8,5 +8,6 @@ class OttostoreApp : Application() {
         Store.init(this)
         Notifications.createChannel(this)
         UpdateWorker.schedule(this)
+        PushService.subscribe()
     }
 }

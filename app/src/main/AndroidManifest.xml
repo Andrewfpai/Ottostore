@@ -37,5 +37,14 @@
         <receiver
             android:name=".InstallReceiver"
             android:exported="false" />
+
+        <!-- Firebase push: a release workflow says "new version", Ottostore checks right away -->
+        <service
+            android:name=".PushService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
     </application>
 </manifest>

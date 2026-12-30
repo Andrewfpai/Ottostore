@@ -16,6 +16,7 @@ object Notifications {
     private const val CHANNEL = "updates"
     private const val ID_UPDATES = 1
     private const val ID_CONFIRM = 2
+    private const val ID_UPDATED = 3
 
     fun createChannel(context: Context) {
         val nm = context.getSystemService(NotificationManager::class.java)
@@ -26,9 +27,20 @@ object Notifications {
         )
     }
 
-    fun updatesReady(context: Context, count: Int) {
-        val title = if (count == 1) "1 update ready" else "$count updates ready"
-        post(context, ID_UPDATES, title, "Open Ottostore to install.")
+    /** [ready] holds "Name version" for each update that is waiting for the user. */
+    fun updatesReady(context: Context, ready: List<String>) {
+        if (ready.isEmpty()) return
+        val title = if (ready.size == 1) "${ready[0]} is ready" else "${ready.size} updates ready"
+        val text = if (ready.size == 1) "Open Ottostore to install." else ready.joinToString(", ")
+        post(context, ID_UPDATES, title, text)
+    }
+
+    /** [updated] holds "Name version" for each app that was updated quietly. */
+    fun updated(context: Context, updated: List<String>) {
+        if (updated.isEmpty()) return
+        val title = if (updated.size == 1) "Updated ${updated[0]}" else "Updated ${updated.size} apps"
+        val text = if (updated.size == 1) "It's ready to use." else updated.joinToString(", ")
+        post(context, ID_UPDATED, title, text)
     }
 
     fun confirmNeeded(context: Context, appName: String) {

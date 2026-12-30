@@ -25,3 +25,5 @@ captures/
 .DS_Store
 Thumbs.db
 desktop.ini
+# Firebase service account keys (private): never commit
+*firebase-adminsdk*.json

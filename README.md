@@ -72,3 +72,10 @@ The version is the commit count: `versionCode = N`, `versionName = "0.1.N"`. Bot
 are signed with `keys/ottostore.jks`.
 
 Fonts: Literata and Zen Kaku Gothic New, under the SIL Open Font License (see `licenses/`).
+
+## Instant update notices (Firebase)
+
+Each app's release workflow sends a Firebase Cloud Messaging data message to the `updates` topic after it publishes. Ottostore subscribes to that topic and checks right away, so phones with Google Play services hear about a new version within seconds. Phones without them (or where Google is blocked) still find it at the 12-hour check.
+
+- `app/google-services.json` comes from the Firebase project (it identifies the app and is fine to commit; without it the app builds without push).
+- Each app repo needs the `FCM_SERVICE_ACCOUNT` secret (the Firebase service account JSON). Without it, releases still publish; the notice step is skipped.
