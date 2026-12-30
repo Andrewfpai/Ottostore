@@ -77,7 +77,9 @@ jobs:
                 --argjson minSdk "${MINSDK:-21}" --arg notes "$NOTES" \
                 '{packageName:$packageName,name:$name,versionCode:$versionCode,versionName:$versionName,apk:$apk,sha256:$sha256,minSdk:$minSdk,notes:$notes}' > app.json
           cat app.json
-          gh release create "$TAG" "$FILE" app.json --title "$APP_NAME $VNAME" --notes "$NOTES" --latest
+          # A copy with a fixed name, so .../releases/latest/download/Ottostore.apk always gets the newest.
+          cp "$FILE" "$APP_NAME.apk"
+          gh release create "$TAG" "$FILE" "$APP_NAME.apk" app.json --title "$APP_NAME $VNAME" --notes "$NOTES" --latest
           { echo "published=true"; echo "package=$PKG"; echo "version_name=$VNAME"; echo "version_code=$CODE"; } >> "$GITHUB_OUTPUT"
           # The old single "latest" pre-release is replaced by numbered releases.
           gh release delete latest --yes --cleanup-tag 2>/dev/null || true

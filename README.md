@@ -14,6 +14,19 @@ so a new version goes on top of the old one (no uninstalling) like a Play Store 
 - Release checks use ETags, so repeat checks are free 304s and stay clear of GitHub's
   60-requests-an-hour limit for anonymous clients.
 
+## Download
+
+**[Download Ottostore for Android](https://github.com/Andrewfpai/Ottostore/releases/latest/download/Ottostore.apk)**: always the newest version (about 2 MB, Android 8.0 or newer).
+
+Or open the [latest release](https://github.com/Andrewfpai/Ottostore/releases/latest) and tap the `.apk` under **Assets**.
+
+To install it on your phone:
+
+1. Open the link above on the phone and download the file.
+2. Open the download. If Android asks, allow your browser to install apps ("Install unknown apps").
+3. If Google Play Protect says it doesn't recognize the app, tap **More details**, then **Install anyway**. That's normal for apps that don't come from the Play Store.
+4. Open Ottostore and allow it to install apps. From then on it installs and updates your other apps, and itself.
+
 ## Setup (once)
 
 1. The repo is `github.com/Andrewfpai/Ottostore`.
