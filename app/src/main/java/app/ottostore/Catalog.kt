@@ -9,6 +9,7 @@ package app.ottostore
 val CATALOG = listOf(
     CatalogApp("Shiori", "Andrewfpai/shiori", "app.shiori", "A calm library for your reports, research and notes."),
     CatalogApp("Mossle", "Andrewfpai/Mossle", "com.personal.finance", "Your money, kept on your phone."),
+    CatalogApp("OttoHSK Tones", "Andrewfpai/OttoTones", "com.ottohsk.tones", "Say a word, see your pitch, fix your Mandarin tones."),
     CatalogApp("Ottostore", "Andrewfpai/Ottostore", "app.ottostore", "This store."),
 )
 
