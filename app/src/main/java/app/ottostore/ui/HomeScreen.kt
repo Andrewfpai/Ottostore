@@ -39,6 +39,7 @@ fun HomeScreen(
     rows: List<AppRow>,
     refreshing: Boolean,
     lastChecked: Long,
+    problem: String?,
     canOpen: (String) -> Boolean,
     onRefresh: () -> Unit,
     onOpenDetail: (String) -> Unit,
@@ -116,7 +117,12 @@ fun HomeScreen(
                 )
             }
             item {
-                val text = if (refreshing) "Checking for updates\u2026" else checkedAgo(lastChecked)
+                val text = when {
+                    refreshing -> "Checking for updates\u2026"
+                    problem != null -> "Couldn't check just now: $problem" +
+                        checkedAgo(lastChecked).takeIf { it.isNotEmpty() }?.let { "\nLast good check: ${it.removePrefix("Checked ")}" }.orEmpty()
+                    else -> checkedAgo(lastChecked)
+                }
                 Text(
                     text,
                     color = c.faint,

@@ -78,6 +78,8 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         Store.foreground = true
+        // Coming back to Ottostore from the recent apps: check again unless it just did.
+        if (System.currentTimeMillis() - Store.settings.lastChecked > 60_000) Store.refreshInBackground()
         val filter = IntentFilter().apply {
             addAction(Intent.ACTION_PACKAGE_ADDED)
             addAction(Intent.ACTION_PACKAGE_REPLACED)
@@ -110,6 +112,7 @@ class MainActivity : ComponentActivity() {
     private fun App() {
         val rows by Store.rows.collectAsState()
         val refreshing by Store.refreshing.collectAsState()
+        val problem by Store.problem.collectAsState()
         val confirm by Store.confirmRequest.collectAsState()
         val tick = resumeTick.intValue
         val scope = rememberCoroutineScope()
@@ -204,6 +207,7 @@ class MainActivity : ComponentActivity() {
                 rows = rows,
                 refreshing = refreshing,
                 lastChecked = remember(refreshing, tick) { settings.lastChecked },
+                problem = problem,
                 canOpen = canOpen,
                 onRefresh = { scope.launch { Store.refresh() } },
                 onOpenDetail = { stack.add(Screen.Detail(it)) },

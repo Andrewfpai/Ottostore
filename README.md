@@ -11,8 +11,10 @@ so a new version goes on top of the old one (no uninstalling) like a Play Store 
   a tap shows up as one notification.
 - Every download is checked against the sha256 in `app.json`, and against the package name
   in the catalog, before it is installed.
-- Release checks use ETags, so repeat checks are free 304s and stay clear of GitHub's
-  60-requests-an-hour limit for anonymous clients.
+- Release checks read `github.com/<repo>/releases/latest/download/app.json` directly, not
+  GitHub's API, so they aren't limited to 60 an hour per internet address (a limit everyone
+  behind the same VPN or Wi-Fi shares). If a check fails, the list keeps the last known
+  versions and says the check failed, instead of quietly showing old information.
 
 ## Download
 

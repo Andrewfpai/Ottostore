@@ -81,6 +81,10 @@ object Store {
     private val _rows = MutableStateFlow<List<AppRow>>(emptyList())
     val rows: StateFlow<List<AppRow>> = _rows.asStateFlow()
 
+    /** Why the last check didn't fully work (the list then shows what Ottostore knew before), or null. */
+    private val _problem = MutableStateFlow<String?>(null)
+    val problem: StateFlow<String?> = _problem.asStateFlow()
+
     private val _refreshing = MutableStateFlow(false)
     val refreshing: StateFlow<Boolean> = _refreshing.asStateFlow()
 
@@ -160,19 +164,23 @@ object Store {
         if (!_refreshing.compareAndSet(false, true)) return
         try {
             refreshInstalled()
+            val problems = java.util.concurrent.ConcurrentLinkedQueue<String>()
             CATALOG.map { app ->
                 scope.async {
                     val remote = try {
                         when (val l = GitHub.latest(ctx, app.repo)) {
-                            is Latest.Found -> Remote.Available(l.release)
+                            is Latest.Found -> {
+                                l.stale?.let { problems += it }
+                                Remote.Available(l.release)
+                            }
                             Latest.NotPublished -> Remote.NotPublished
                         }
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: FriendlyException) {
-                        Remote.Failed(e.message ?: "Couldn't check.")
+                        Remote.Failed(e.message ?: "Couldn't check.").also { problems += it.message }
                     } catch (e: Exception) {
-                        Remote.Failed("The release information couldn't be read.")
+                        Remote.Failed("The release information couldn't be read.").also { problems += it.message }
                     }
                     updateRow(app.packageName) { row ->
                         // Keep showing the last good answer if only this check failed.
@@ -180,7 +188,9 @@ object Store {
                     }
                 }
             }.awaitAll()
-            settings.lastChecked = System.currentTimeMillis()
+            _problem.value = problems.firstOrNull()
+            // "Checked just now" only when the check really worked.
+            if (problems.isEmpty()) settings.lastChecked = System.currentTimeMillis()
         } finally {
             _refreshing.value = false
         }
